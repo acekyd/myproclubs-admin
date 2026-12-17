@@ -23,7 +23,7 @@ async function logout() {
 
     <div class="flex min-h-screen">
       <aside
-        class="fixed inset-y-0 left-0 z-40 flex w-64 flex-col border-r border-white/8 bg-graphite-950/95 backdrop-blur-md transition-transform lg:static lg:translate-x-0"
+        class="fixed inset-y-0 left-0 z-40 flex w-64 flex-col border-r border-white/8 bg-graphite-950/95 backdrop-blur-md transition-transform lg:sticky lg:top-0 lg:h-screen lg:shrink-0 lg:translate-x-0"
         :class="mobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'"
       >
         <div class="ops-enter border-b border-white/8 px-5 py-5">
@@ -42,11 +42,14 @@ async function logout() {
             class="ops-enter mb-5"
             :class="`ops-enter-delay-${Math.min(gi + 1, 3)}`"
           >
-            <p class="mb-2 px-2 font-mono text-[10px] uppercase tracking-[0.22em] text-graphite-500">
+            <p class="mb-2 px-2 font-mono text-[10px] uppercase tracking-[0.22em] text-graphite-400">
               {{ group.label }}
             </p>
             <ul class="space-y-0.5">
-              <li v-for="item in group.items" :key="item.to">
+              <li
+                v-for="item in group.items"
+                :key="item.to"
+              >
                 <NuxtLink
                   :to="item.to"
                   class="flex items-center gap-2.5 rounded-md px-2.5 py-2 text-sm transition-colors"
@@ -55,7 +58,10 @@ async function logout() {
                     : 'text-graphite-300 hover:bg-white/5 hover:text-white'"
                   @click="mobileOpen = false"
                 >
-                  <UIcon :name="item.icon" class="size-4 shrink-0 opacity-80" />
+                  <UIcon
+                    :name="item.icon"
+                    class="size-4 shrink-0 opacity-80"
+                  />
                   <span>{{ item.label }}</span>
                 </NuxtLink>
               </li>
@@ -97,7 +103,7 @@ async function logout() {
             @click="mobileOpen = !mobileOpen"
           />
           <div class="min-w-0 flex-1">
-            <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-graphite-500">
+            <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-graphite-400">
               Operator console
             </p>
           </div>

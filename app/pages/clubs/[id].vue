@@ -13,7 +13,7 @@ const form = reactive({
   name: '',
   slug: '',
   platform: '',
-  is_recruiting: false,
+  is_recruiting: false
 })
 
 onMounted(async () => {
@@ -54,19 +54,75 @@ async function save() {
   <div>
     <AdminPageHeader :title="isNew ? 'New club' : `Club #${route.params.id}`">
       <template #actions>
-        <UButton to="/clubs" color="neutral" variant="ghost" label="Back" />
+        <UButton
+          v-if="!isNew"
+          :to="{ path: '/tournaments', query: { view: 'clubs', club: route.params.id } }"
+          color="neutral"
+          variant="outline"
+          label="Tournaments"
+        />
+        <UButton
+          v-if="!isNew"
+          :to="{ path: '/tournaments', query: { view: 'requests', club: route.params.id } }"
+          color="neutral"
+          variant="outline"
+          label="Join requests"
+        />
+        <UButton
+          to="/clubs"
+          color="neutral"
+          variant="ghost"
+          label="Back"
+        />
       </template>
     </AdminPageHeader>
 
-    <AdminFormSkeleton v-if="loading" :fields="5" />
-    <form v-else class="max-w-xl space-y-4 rounded-xl border border-white/10 bg-graphite-900/70 p-6" @submit.prevent="save">
-
-      <UFormField label="Name"><UInput v-model="form.name" required class="w-full" /></UFormField>
-      <UFormField label="Reference ID (EA)"><UInput v-model="form.reference_id" required class="w-full font-mono" /></UFormField>
-      <UFormField label="Slug"><UInput v-model="form.slug" class="w-full font-mono" placeholder="Auto if empty on create" /></UFormField>
-      <UFormField label="Platform"><UInput v-model="form.platform" class="w-full" /></UFormField>
-      <UCheckbox v-model="form.is_recruiting" label="Currently recruiting" />
-      <UButton type="submit" color="primary" :loading="saving" :label="isNew ? 'Create' : 'Save changes'" />
+    <AdminFormSkeleton
+      v-if="loading"
+      :fields="5"
+    />
+    <form
+      v-else
+      class="max-w-xl space-y-4 rounded-xl border border-white/10 bg-graphite-900/70 p-6"
+      @submit.prevent="save"
+    >
+      <UFormField label="Name">
+        <UInput
+          v-model="form.name"
+          required
+          class="w-full"
+        />
+      </UFormField>
+      <UFormField label="Reference ID (EA)">
+        <UInput
+          v-model="form.reference_id"
+          required
+          class="w-full font-mono"
+        />
+      </UFormField>
+      <UFormField label="Slug">
+        <UInput
+          v-model="form.slug"
+          class="w-full font-mono"
+          placeholder="Auto if empty on create"
+        />
+      </UFormField>
+      <UFormField label="Platform">
+        <UInput
+          v-model="form.platform"
+          class="w-full"
+        />
+      </UFormField>
+      <UCheckbox
+        v-model="form.is_recruiting"
+        label="Currently recruiting"
+      />
+      <UButton
+        type="submit"
+        color="primary"
+        :loading="saving"
+        :label="isNew ? 'Create' : 'Save changes'"
+      />
     </form>
   </div>
 </template>
