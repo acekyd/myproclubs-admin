@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { apiErrorMessage, safeTrim } from '~/utils/admin-api'
+
 definePageMeta({ layout: 'admin', middleware: ['admin-auth'] })
 
 type Person = {
@@ -28,8 +30,6 @@ type ReplyToOption = {
   name: string
   role: string
 }
-
-import { apiErrorMessage, safeTrim } from '~/utils/admin-api'
 
 const route = useRoute()
 const { adminFetch } = useAdminApi()
@@ -190,7 +190,7 @@ async function openMessageModal() {
     const defaultReply = replyToOptions.value[0]
     replyToEmail.value = String(defaultReply?.email ?? '')
     replyToName.value = String(defaultReply?.name ?? '')
-    if (templates.value.length) applyTemplate(templates.value[0].key)
+    if (templates.value[0]) applyTemplate(templates.value[0].key)
   } catch (e: unknown) {
     toast.add({ title: apiErrorMessage(e, 'Could not load templates'), color: 'error' })
     messageOpen.value = false
@@ -243,6 +243,13 @@ async function sendMessage() {
   <div>
     <AdminPageHeader :title="isNew ? 'New tournament' : `Tournament #${route.params.id}`">
       <template #actions>
+        <UButton
+          v-if="!isNew"
+          :to="{ path: '/tournaments', query: { view: 'seasons', tournament: route.params.id } }"
+          color="neutral"
+          variant="outline"
+          label="Explore competition"
+        />
         <UButton
           v-if="!isNew"
           color="neutral"
@@ -450,7 +457,10 @@ async function sendMessage() {
               class="rounded-md border border-white/8 px-3 py-2 text-sm"
             >
               <span class="font-mono text-xs text-ops-300">#{{ s.id }}</span>
-              <span class="ml-2 text-graphite-200">{{ s.name || s.title || 'Season' }}</span>
+              <NuxtLink
+                :to="{ path: '/tournaments', query: { view: 'clubs', tournament: route.params.id, season: String(s.id) } }"
+                class="ml-2 text-graphite-200 hover:underline"
+              >{{ s.name || s.title || 'Season' }} →</NuxtLink>
             </li>
           </ul>
           <p

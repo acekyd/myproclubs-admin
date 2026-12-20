@@ -32,13 +32,13 @@ export const adminNav: NavGroup[] = [
     ]
   },
   {
-    label: 'Competitions',
+    label: 'Tournament support',
     items: [
       { label: 'Tournaments', to: '/tournaments', icon: 'i-lucide-trophy' }
     ]
   },
   {
-    label: 'Match data',
+    label: 'Club match data',
     items: [
       { label: 'Seasons', to: '/seasons', icon: 'i-lucide-calendar-range' },
       { label: 'Fixtures', to: '/fixtures', icon: 'i-lucide-calendar' },
@@ -59,7 +59,7 @@ export const adminNav: NavGroup[] = [
     label: 'Operations',
     items: [
       { label: 'Support', to: '/operations', icon: 'i-lucide-wrench' },
-      { label: 'Mail schedule', to: '/mail-schedule', icon: 'i-lucide-mail-clock' },
+      { label: 'Mail schedule', to: '/mail-schedule', icon: 'i-lucide-calendar-clock' },
       { label: 'Audit log', to: '/audit', icon: 'i-lucide-scroll-text' }
     ]
   }

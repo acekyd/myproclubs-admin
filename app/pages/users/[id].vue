@@ -66,6 +66,27 @@ async function save() {
       <template #actions>
         <UButton
           v-if="!isNew"
+          :to="{ path: '/tournaments', query: { view: 'organisers', user: route.params.id } }"
+          color="neutral"
+          variant="outline"
+          label="Organising"
+        />
+        <UButton
+          v-if="!isNew"
+          :to="{ path: '/tournaments', query: { view: 'players', user: route.params.id } }"
+          color="neutral"
+          variant="outline"
+          label="Playing"
+        />
+        <UButton
+          v-if="!isNew"
+          :to="{ path: '/tournaments', query: { view: 'requests', user: route.params.id } }"
+          color="neutral"
+          variant="outline"
+          label="Join requests"
+        />
+        <UButton
+          v-if="!isNew"
           :to="{ path: '/insights/journeys', query: { user_id: route.params.id } }"
           color="neutral"
           variant="outline"
